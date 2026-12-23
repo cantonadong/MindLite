@@ -7,26 +7,9 @@ Get-ChildItem -LiteralPath 'ui' -Filter '*.js' | ForEach-Object {
     if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax error: $($_.Name)" }
 }
 
-$toolchainVersion = '20261006'
-$downloadDir = Join-Path (Get-Location) 'target/toolchain-download'
-$llvmRoot = Join-Path $downloadDir "llvm-mingw-$toolchainVersion-ucrt-x86_64"
-$llvmBin = Join-Path $llvmRoot 'bin'
-if (-not (Test-Path (Join-Path $llvmBin 'dlltool.exe'))) {
-    New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
-    $archiveName = "llvm-mingw-$toolchainVersion-ucrt-x86_64.zip"
-    $archivePath = Join-Path $downloadDir $archiveName
-    if (-not (Test-Path $archivePath)) {
-        & gh release download $toolchainVersion --repo mstorsjo/llvm-mingw --pattern $archiveName --dir $downloadDir
-        if ($LASTEXITCODE -ne 0) {
-            # Retry with a new gh process after SimpleWall has time to apply its rule.
-            Start-Sleep -Seconds 10
-            & gh release download $toolchainVersion --repo mstorsjo/llvm-mingw --pattern $archiveName --dir $downloadDir --clobber
-            if ($LASTEXITCODE -ne 0) { throw 'Unable to download portable linker tools.' }
-        }
-    }
-    & "$env:SystemRoot/System32/tar.exe" -xf $archivePath -C $downloadDir
-    if ($LASTEXITCODE -ne 0) { throw 'Unable to extract linker tools.' }
-}
+# Shared llvm-mingw; do not keep a copy inside the project.
+$llvmBin = if ($env:LLVM_MINGW_BIN) { $env:LLVM_MINGW_BIN } else { 'D:\Program\llvm-mingw\bin' }
+if (-not (Test-Path (Join-Path $llvmBin 'ld.lld.exe'))) { throw "llvm-mingw not found at $llvmBin (set LLVM_MINGW_BIN)." }
 $rustSysroot = (& rustc +stable-x86_64-pc-windows-gnu --print sysroot).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Rust stable-x86_64-pc-windows-gnu toolchain is required.' }
 $env:PATH = $llvmBin + ';' + $env:PATH
