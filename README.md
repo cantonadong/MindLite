@@ -1,6 +1,6 @@
 # MindLite 2.0
 
-运行 `dist/MindLite.exe`（由 `build.bat` 生成），单个文件即可使用，不需要 WebView2 Runtime 或其他 DLL。需要 Windows 10/11 x64。旧的 1.1 网页版仍可从 [GitHub Releases](https://github.com/cantonadong/MindLite/releases) 下载。
+从 [GitHub Releases](https://github.com/cantonadong/MindLite/releases) 下载 `MindLite.exe`，双击即可使用，不需要 WebView2 Runtime 或其他 DLL。需要 Windows 10/11 x64。
 
 ## 记录想法
 
