@@ -16,5 +16,5 @@ fn main() {
         .status()
         .expect("Windows resource compiler is required; use build.bat");
     assert!(status.success(), "Failed to compile the application icon");
-    println!("cargo:rustc-link-arg={}", output.display());
+    println!("cargo:rustc-link-arg-bins={}", output.display());
 }

@@ -6,11 +6,6 @@ if not exist "MindLite.exe" (
   pause
   exit /b 1
 )
-if not exist "WebView2Loader.dll" (
-  echo WebView2Loader.dll is missing. Keep it beside MindLite.exe.
-  pause
-  exit /b 1
-)
 echo Starting MindLite...
 "%~dp0MindLite.exe"
 set "mindlite_exit=%errorlevel%"

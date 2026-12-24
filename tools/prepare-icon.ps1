@@ -15,17 +15,6 @@ try {
                 $bitmap.Save($stream,[Drawing.Imaging.ImageFormat]::Png)
                 $entries += @{ Size=$size; Bytes=$stream.ToArray() }
             } finally { $stream.Dispose() }
-            if ($size -eq 64) {
-                $rgba = New-Object byte[] ($size*$size*4)
-                for ($y=0; $y -lt $size; $y++) {
-                    for ($x=0; $x -lt $size; $x++) {
-                        $pixel=$bitmap.GetPixel($x,$y); $offset=($y*$size+$x)*4
-                        $rgba[$offset]=$pixel.R; $rgba[$offset+1]=$pixel.G
-                        $rgba[$offset+2]=$pixel.B; $rgba[$offset+3]=$pixel.A
-                    }
-                }
-                [IO.File]::WriteAllBytes((Join-Path $projectRoot 'pic/icon.rgba'),$rgba)
-            }
         } finally { $graphics.Dispose(); $bitmap.Dispose() }
     }
     $file = [IO.File]::Create((Join-Path $projectRoot 'pic/icon.ico'))
@@ -43,5 +32,4 @@ try {
         }
         foreach ($entry in $entries) { $writer.Write([byte[]]$entry.Bytes) }
     } finally { $writer.Dispose(); $file.Dispose() }
-    Copy-Item -LiteralPath (Join-Path $projectRoot 'pic/icon.png') -Destination (Join-Path $projectRoot 'ui/app-icon.png') -Force
 } finally { $source.Dispose() }

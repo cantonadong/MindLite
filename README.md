@@ -1,6 +1,6 @@
-# MindLite 1.1
+# MindLite 2.0
 
-从 [GitHub Releases](https://github.com/cantonadong/MindLite/releases) 下载 `MindLite-1.1-win64.zip`，解压后双击 `MindLite.exe` 启动。请将同目录的 `WebView2Loader.dll` 一起保留；移动应用时复制整个文件夹。需要 Windows 10/11 x64 和 Microsoft Edge WebView2 Runtime。
+运行 `dist/MindLite.exe`（由 `build.bat` 生成），单个文件即可使用，不需要 WebView2 Runtime 或其他 DLL。需要 Windows 10/11 x64。旧的 1.1 网页版仍可从 [GitHub Releases](https://github.com/cantonadong/MindLite/releases) 下载。
 
 ## 记录想法
 
@@ -56,14 +56,12 @@ Ctrl+N 新建，Ctrl+O 打开，Ctrl+S 保存，Ctrl+Shift+S 另存。Ctrl+Z / C
 
 文档限制：20 MB、10,000 个节点、100 层、单节点 20,000 字符。导入超长文本会明确报错，避免静默截断。导入包含 DTD/外部实体声明的 XML 会被拒绝。保存采用同目录临时文件写完后替换，避免中途中断破坏原文件。
 
-## 独立预览与开发
+## 开发
 
-项目根目录 `预览MindLite.bat` 或 `ui/preview.html` 打开无需安装的 mock 预览，覆盖正常、空白、加载、错误和边界场景。可触发、暂停和重播折叠演示，预览模式不写入文件。
+根目录执行 `build.bat`，会进行 Rust Release 构建，再终止旧 MindLite 进程并覆盖 `dist/MindLite.exe`。不执行任何测试，也不自动启动应用。
 
-根目录执行 `build.bat`，会进行 JavaScript 语法检查、Rust Release 构建，再终止旧 MindLite 进程并覆盖 `dist/MindLite.exe`。不执行任何测试，也不自动启动应用。
+界面用 Direct2D/DirectWrite 直接绘制。`tests/parity.rs` 与 `tools/parity.js` 用于和 1.1.2 网页版逐项比较布局、`.mm` 和 SVG 结果；网页版源码见提交 `51ba153` 的 `ui/`。
 
-WebView 数据保存在 `%LOCALAPPDATA%/MindLite/WebView`，不写入 EXE 所在目录。
+恢复记录、流程图和启动日志保存在 `%LOCALAPPDATA%/MindLite`。首次切换到流程图时从旧版的 `WebView` 数据中读取流程图并另存为 `flowchart.json`，不修改旧数据。
 
-当前为体验完善的用户验收版；已构建和静态审阅，并在启动故障修复后完成授权的启动诊断，确认窗口、WebView2 和前端初始化。未运行自动化或业务功能测试。
-
-如果无法启动，可运行同目录 `Start-MindLite.bat` 查看退出码；应用启动日志位于 `%LOCALAPPDATA%/MindLite/mindlite-startup.log`。构建脚本已固定使用 LLD，修复旧 GNU 链接器导致的启动前访问冲突。
+如果无法启动，可运行同目录 `Start-MindLite.bat` 查看退出码；应用启动日志位于 `%LOCALAPPDATA%/MindLite/mindlite-startup.log`。
