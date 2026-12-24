@@ -13,7 +13,7 @@ window.MindLiteExperience = (() => {
     let copied = null;
 
     const externalInput = target => !!target?.closest?.('input,textarea,select,[contenteditable="plaintext-only"],[contenteditable="true"]');
-    const clipboardAvailable = e => !api.busy() && !externalInput(e.target) && !!api.selected() && !document.getElementById('modal').open;
+    const clipboardAvailable = e => !document.body.classList.contains('flow-mode') && !api.busy() && !externalInput(e.target) && !!api.selected() && !document.getElementById('modal').open;
 
     function refresh() {
       query = searchInput.value.trim().toLocaleLowerCase();

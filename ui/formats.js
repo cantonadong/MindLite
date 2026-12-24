@@ -83,8 +83,8 @@ window.MindLiteFormats = (()=>{
     });
     return {text:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${b.left} ${b.top} ${width} ${height}">${body}</svg>`,width,height};
   }
-  async function png(doc,scale=1){
-    const result=svg(doc),width=Math.ceil(result.width*scale),height=Math.ceil(result.height*scale);
+  async function png(doc,scale=1,result=svg(doc)){
+    const width=Math.ceil(result.width*scale),height=Math.ceil(result.height*scale);
     if(width>16384||height>16384||width*height>48000000)throw Error('图片尺寸过大，请选择较低导出比例。');
     const url=URL.createObjectURL(new Blob([result.text],{type:'image/svg+xml;charset=utf-8'}));
     try{

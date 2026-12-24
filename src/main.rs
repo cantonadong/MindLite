@@ -73,6 +73,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 "/formats.js" => Some(("text/javascript; charset=utf-8", include_bytes!("../ui/formats.js"))),
                 "/bridge.js" => Some(("text/javascript; charset=utf-8", include_bytes!("../ui/bridge.js"))),
                 "/app.js" => Some(("text/javascript; charset=utf-8", include_bytes!("../ui/app.js"))),
+                "/flow.js" => Some(("text/javascript; charset=utf-8", include_bytes!("../ui/flow.js"))),
                 "/experience.js" => Some(("text/javascript; charset=utf-8", include_bytes!("../ui/experience.js"))),
                 _ => None,
             };

@@ -62,6 +62,41 @@
   <section id="preview-controls" class="preview-controls panel" hidden><b>UI 预览</b><select id="scenario" aria-label="预览场景"><option value="normal">正常导图</option><option value="empty">空白状态</option><option value="loading">加载状态</option><option value="error">错误状态</option><option value="edge">边界场景</option></select><button data-action="animate">演示折叠</button><button data-action="pause" id="pause">暂停</button><button data-action="replay">重播</button></section>
   <div id="toast" role="status" hidden></div>
   <dialog id="modal"><div id="modal-content"></div><div id="modal-actions"></div></dialog>
-  <script src="bootstrap.js"></script><script src="icons.js"></script><script src="scenes.js"></script><script src="model.js"></script><script src="layout.js"></script><script src="formats.js"></script><script src="bridge.js"></script><script src="experience.js"></script><script src="app.js"></script>
+  <section id="flow-editor" hidden aria-label="流程图编辑器">
+    <div id="flow-canvas" tabindex="0" aria-label="流程图画布">
+      <div id="flow-world"><svg id="flow-lines" aria-hidden="true"><defs><marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4 L1 7"/></marker></defs><g></g></svg><div id="flow-nodes"></div><svg id="flow-guides" aria-hidden="true"></svg></div>
+      <div id="flow-marquee" hidden></div>
+      <p id="flow-empty">选择图形，在画布上单击或拖动</p>
+    </div>
+    <div class="flow-arrange panel" role="toolbar" aria-label="对齐与分布" hidden>
+      <button data-arrange="left" title="左对齐 (Alt+A)" aria-label="左对齐"><span data-icon="align-left"></span></button>
+      <button data-arrange="hcenter" title="水平居中 (Alt+H)" aria-label="水平居中"><span data-icon="align-hcenter"></span></button>
+      <button data-arrange="right" title="右对齐 (Alt+D)" aria-label="右对齐"><span data-icon="align-right"></span></button>
+      <i class="divider"></i>
+      <button data-arrange="top" title="顶端对齐 (Alt+W)" aria-label="顶端对齐"><span data-icon="align-top"></span></button>
+      <button data-arrange="vcenter" title="垂直居中 (Alt+V)" aria-label="垂直居中"><span data-icon="align-vcenter"></span></button>
+      <button data-arrange="bottom" title="底端对齐 (Alt+S)" aria-label="底端对齐"><span data-icon="align-bottom"></span></button>
+      <i class="divider"></i>
+      <button data-arrange="distribute-h" title="水平平均分布 (Alt+Shift+H)" aria-label="水平平均分布"><span data-icon="distribute-h"></span></button>
+      <button data-arrange="distribute-v" title="垂直平均分布 (Alt+Shift+V)" aria-label="垂直平均分布"><span data-icon="distribute-v"></span></button>
+    </div>
+    <div class="flow-tools panel" role="toolbar" aria-label="绘图工具">
+      <button data-tool="select" title="选择 (V)"><span data-icon="cursor"></span>选择</button>
+      <button data-tool="pan" title="平移 (H)"><span data-icon="hand"></span>平移</button>
+      <button data-tool="terminal" title="开始 / 结束 (O)"><i></i>开始 / 结束</button>
+      <button data-tool="process" title="步骤 (R)"><i></i>步骤</button>
+      <button data-tool="decision" title="判断 (D)"><i></i>判断</button>
+    </div>
+    <div class="flow-controls panel" aria-label="流程图视图">
+      <button id="flow-undo" title="撤销 (Ctrl+Z)" aria-label="撤销"><span data-icon="undo"></span></button>
+      <button id="flow-redo" title="重做 (Ctrl+Y)" aria-label="重做"><span data-icon="redo"></span></button>
+      <button id="flow-minus" aria-label="缩小">−</button><button id="flow-scale" title="重置视图">100%</button><button id="flow-plus" aria-label="放大">+</button>
+    </div>
+    <div id="flow-status" role="status"></div>
+  </section>
+  <nav id="mode-tabs" class="panel" aria-label="编辑模式">
+    <button id="mind-mode" class="active" aria-pressed="true">脑图</button><button id="flow-mode" aria-pressed="false">流程图</button>
+  </nav>
+  <script src="bootstrap.js"></script><script src="icons.js"></script><script src="scenes.js"></script><script src="model.js"></script><script src="layout.js"></script><script src="formats.js"></script><script src="bridge.js"></script><script src="experience.js"></script><script src="app.js"></script><script src="flow.js"></script>
 </body>
 </html>
